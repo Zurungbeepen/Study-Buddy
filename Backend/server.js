@@ -8,7 +8,7 @@ import { connectDB } from "./lib/db.js";
 dotenv.config();
 const app = express();
 
-app.use(express.json());// allows server to parse incoming JSON request bodies
+app.use(express.json()); // allows server to parse incoming JSON request bodies
 
 const PORT = process.env.PORT || 5001;
 
@@ -21,5 +21,3 @@ httpServer.listen(PORT, () => {
   console.log(`Server is running on http://localhost:${PORT}`);
   connectDB();
 });
-
-

@@ -1,13 +1,12 @@
 import mongoose from "mongoose";
 
-
-// Schema for user model 
+// Schema for user model
 
 const userSchema = new mongoose.Schema(
   {
     name: {
       type: String,
-      required: [true, "Name is Required"], // custome msg 
+      required: [true, "Name is Required"], // custome msg
     },
     email: {
       type: String,
@@ -21,7 +20,7 @@ const userSchema = new mongoose.Schema(
   },
   {
     timestamps: true, // automatically add createdAt and updatedAt fields
-  }
+  },
 );
 
 // create user model using the schema
