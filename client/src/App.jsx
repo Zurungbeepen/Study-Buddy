@@ -11,6 +11,7 @@ import Explore from "./Page/Explore";
 import Contact from "./Page/Contact";
 import Login from "./Page/Login";
 import Signup from "./Page/Signup";
+import { Toaster } from "react-hot-toast";
 
 
 import "./App.css";
@@ -20,6 +21,7 @@ function App() {
 
   return (
     <BrowserRouter>
+      <Toaster position="top-center" reverseOrder={false} />
       <div className="min-h-screen flex flex-col">
         <Header />
         <main className="flex-1">
