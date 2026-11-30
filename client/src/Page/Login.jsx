@@ -1,6 +1,7 @@
 
 import { Link } from 'react-router-dom'
 import { useState } from 'react'
+import { useEffect } from 'react'
 
 // const Login = () => {
 //   return (
@@ -13,6 +14,22 @@ import { useState } from 'react'
 // export default Login
 
 export default function Login() {
+  const [user, setUser] = useState({
+    email: '',
+    password: ''
+  })
+
+   useEffect(() => {
+    fetch(`${import.meta.env.VITE_API_URL}/api/users`) // A JavaScript feature that provides information about the current module.
+      .then((res) => {
+        if (!res.ok) throw new Error("Request failed");
+        return res.json();
+      })
+      .then((data) => setUsers(data))
+      .catch((err) => setError(err.message))
+      .finally(() => setLoading(false));
+  }, []);
+  
   return (
     <>
       <div className="flex min-h-full flex-col justify-center px-6 py-12 lg:px-8">
