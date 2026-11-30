@@ -1,12 +1,11 @@
-
-import { Link } from 'react-router-dom'
-import { useState } from 'react'
-import { useEffect } from 'react'
+import { Link } from "react-router-dom";
+import { useState } from "react";
+import { useEffect } from "react";
 
 // const Login = () => {
 //   return (
 //     <div>
-      
+
 //     </div>
 //   )
 // }
@@ -15,11 +14,11 @@ import { useEffect } from 'react'
 
 export default function Login() {
   const [user, setUser] = useState({
-    email: '',
-    password: ''
-  })
+    email: "",
+    password: "",
+  });
 
-   useEffect(() => {
+  useEffect(() => {
     fetch(`${import.meta.env.VITE_API_URL}/api/users`) // A JavaScript feature that provides information about the current module.
       .then((res) => {
         if (!res.ok) throw new Error("Request failed");
@@ -29,7 +28,7 @@ export default function Login() {
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
   }, []);
-  
+
   return (
     <>
       <div className="flex min-h-full flex-col justify-center px-6 py-12 lg:px-8">
@@ -47,7 +46,10 @@ export default function Login() {
         <div className="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
           <form action="#" method="POST" className="space-y-6">
             <div>
-              <label htmlFor="email" className="block text-sm/6 font-medium text-gray-900">
+              <label
+                htmlFor="email"
+                className="block text-sm/6 font-medium text-gray-900"
+              >
                 Email address
               </label>
               <div className="mt-2">
@@ -64,11 +66,17 @@ export default function Login() {
 
             <div>
               <div className="flex items-center justify-between">
-                <label htmlFor="password" className="block text-sm/6 font-medium text-gray-900">
+                <label
+                  htmlFor="password"
+                  className="block text-sm/6 font-medium text-gray-900"
+                >
                   Password
                 </label>
                 <div className="text-sm">
-                  <a href="#" className="font-semibold text-indigo-600 hover:text-indigo-500">
+                  <a
+                    href="#"
+                    className="font-semibold text-indigo-600 hover:text-indigo-500"
+                  >
                     Forgot password?
                   </a>
                 </div>
@@ -96,13 +104,16 @@ export default function Login() {
           </form>
 
           <p className="mt-10 text-center text-sm/6 text-gray-500">
-            Not signed in yet?{' '}
-            <a href="/signup" className="font-semibold text-indigo-600 hover:text-indigo-500">
+            Not signed in yet?{" "}
+            <a
+              href="/signup"
+              className="font-semibold text-indigo-600 hover:text-indigo-500"
+            >
               Create an account
             </a>
           </p>
         </div>
       </div>
     </>
-  )
+  );
 }
