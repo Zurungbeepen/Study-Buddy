@@ -1,7 +1,33 @@
 
 import React from 'react';
+import { useNavigate } from "react-router-dom";
+import { useAuthStore } from "../stores/useAuthStore";
+import toast from "react-hot-toast";
 
 export default function Signup() {
+   const navigate = useNavigate();
+   const { signup } = useAuthStore();
+
+   const handleSignup = async (e) => {
+      e.preventDefault();
+      const name = e.target.name.value;
+      const email = e.target.email.value;
+      const password = e.target.password.value;
+      const confirmPassword = e.target["confirm-password"].value;
+
+      if (password !== confirmPassword) {
+         toast.error("Passwords do not match");
+         return;
+      }
+
+      const result = await signup(name, email, password);
+      if (result.success) {
+         toast.success(result.message);
+         navigate("/login");
+      } else {
+         toast.error(result.message);
+      }
+   };
 
    return (
       <main className="px-4 md:px-8 min-h-screen flex flex-col items-center justify-center">
