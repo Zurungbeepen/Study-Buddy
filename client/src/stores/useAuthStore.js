@@ -5,12 +5,24 @@ export const useAuthStore = create((set) => ({
   user: null, // user will be null when user is not logged in
 
 
-  signup: async (name, email, password) => {
+
+  signup: async (name, email, password, confirmPassword) => {
+
+    // check if passsord macthed pn confirm password section only then move forward to signup
+    if (password !== confirmPassword) {
+      console.error("Passwords do not match.");
+      return { success: false, message: "Passwords do not match." };
+    }
+
+    // if macthed then only move forward 
+
     try {
+      // get from user frontend and send ti back
       const response = await axios.post("/api/auth/signup", {
         name,
         email,
         password,
+        confirmPassword
       });
       // update user state with the newly created user data from backend res
       set({ user: response.data.user });
