@@ -1,4 +1,5 @@
 import User from "../models/user.model.js";
+import bcrypt from "bcryptjs";
 
 // Signup controller func
 export const signup = async (req, res) => {
@@ -11,7 +12,10 @@ export const signup = async (req, res) => {
     if (userExist) {
       return res.status(400).json({ message: "User already exists" });
     } else {
-      const user = await User.create({ name, email, password }); // create new user
+      // hash password
+      const salt = await bcrypt.genSalt(10); // generate salt randomly
+      const hashingPass = await bcrypt.hash(password, salt); // hash password with using that salt
+      const user = await User.create({ name, email, password: hashingPass }); // create new user
 
       // send response to client
       res.status(201).json({
@@ -30,35 +34,33 @@ export const signup = async (req, res) => {
 };
 
 // Login Contorller func
-export const login = async (req,res) =>{
-  // get user data from req f=body 
-  const {email, password} = req.body;
-  try{
-    // check user exist or not 
-    const userExist = await User.findOne({email});
-    if(!userExist){
-      return res.status(400).json({message: "User does not exist"});
-    }else{
-      // check password 
-      if(userExist.password !== password){
-        return res.status(400).json({message: "Invalid password"});
-      }else{
-        // send response to client 
-        res.status(200).json({
-          message: "User logged in successfully",
-          user:{
-            id: userExist._id,
-            name: userExist.name,
-            email: userExist.email,
-            password: userExist.password,
-          }
-        });
-      }
-    } 
+export const login = async (req, res) => {
+  // get user data from req f=body
+  const { email, password } = req.body;
+  try {
+    // check user exist or not
+    const userExist = await User.findOne({ email });
 
-  }
-  catch(error){
-    res.status(500).json({message: "Internal Server Error"});
-  }
+    // compare typed password with the stored hash
+    const isMatch = userExist
+      ? await bcrypt.compare(password, userExist.password)
+      : false;
 
-}
+    // same message for both cases so attackers can't tell which emails exist
+    if (!userExist || !isMatch) {
+      return res.status(400).json({ message: "Invalid email or password" });
+    }
+
+    // send response to client
+    res.status(200).json({
+      message: "User logged in successfully",
+      user: {
+        id: userExist._id,
+        name: userExist.name,
+        email: userExist.email,
+      },
+    });
+  } catch (error) {
+    res.status(500).json({ message: "Internal Server Error" });
+  }
+};

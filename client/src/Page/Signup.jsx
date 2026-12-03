@@ -74,7 +74,7 @@ export default function Signup() {
             </div>
             <div>
               <label
-                htmlFor="password"
+                 htmlFor="password"
                 className="mb-2 text-slate-900 font-medium text-sm inline-block"
               >
                 Password
