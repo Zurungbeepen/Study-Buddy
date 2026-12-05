@@ -17,6 +17,11 @@ const userSchema = new mongoose.Schema(
       type: String,
       required: [true, "Password is Required"], // custome msg
     },
+    role:{
+      type: String,
+      enum: ["user", "admin"], // only allow these two values
+      default: "user", // default value is user for now
+    }
   },
   {
     timestamps: true, // automatically add createdAt and updatedAt fields

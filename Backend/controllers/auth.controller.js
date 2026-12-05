@@ -25,6 +25,7 @@ export const signup = async (req, res) => {
           name: user.name,
           email: user.email,
           password: user.password,
+          role: user.role
         },
       });
     }
@@ -58,6 +59,7 @@ export const login = async (req, res) => {
         id: userExist._id,
         name: userExist.name,
         email: userExist.email,
+        role: userExist.role
       },
     });
   } catch (error) {

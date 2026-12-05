@@ -6,7 +6,8 @@ export const useAuthStore = create((set) => ({
 
 
 
-  signup: async (name, email, password, confirmPassword) => {
+
+  signup: async (name, email, password, confirmPassword, ) => {
 
     // check if passsord macthed pn confirm password section only then move forward to signup
     if (password !== confirmPassword) {
@@ -38,10 +39,10 @@ export const useAuthStore = create((set) => ({
     }
   },
 
-  login: async (email, password) => {
+  login: async (email, password, ) => {
     try {
-      const response = await axios.post("/api/auth/login", { email, password });
-      // update user state with the logged in user data from backend res
+      const response = await axios.post("/api/auth/login", { email, password,  });
+      // update user state with the logged in user data from backend 
       set({ user: response.data.user });
       console.log("Login successful:", response.data);
       return { success: true, message: "Login successful" };
