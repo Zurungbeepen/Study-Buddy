@@ -11,6 +11,7 @@ import Explore from "./Page/Explore";
 import Contact from "./Page/Contact";
 import Login from "./Page/Login";
 import Signup from "./Page/Signup";
+import AdminDashboard from "./Page/AdminDashboard"; 
 import { Toaster } from "react-hot-toast";
 
 
@@ -32,6 +33,7 @@ function App() {
             <Route path="/contact" element={<Contact />} />
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Signup />} />
+            <Route path="/admin-dashboard" element={<AdminDashboard />} />
 
             {/* <Route path="/signup" element={<Signup />} /> */}
 

@@ -21,18 +21,23 @@ export default function Login() {
   const [password, setPassword] = useState("");
   const { login } = useAuthStore();
 
-const handleLogin = async (e) => {
-  e.preventDefault();
-  const result = await login(email, password);
-  if (result.success) {
-    toast.success(result.message);
-    navigate("/");
-  } else {
-    toast.error(result.message);
-  }
-};
-const navigate = useNavigate();
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    const result = await login(email, password);
+    if (result.success) {
+      toast.success(result.message);
 
+      // if role is admin, navigate to admin dashboard
+      if (result.user.role === "admin") {
+        navigate("/admin-dashboard");
+      } else {
+        navigate("/");
+      }
+    } else {
+      toast.error(result.message);
+    }
+  };
+  const navigate = useNavigate();
 
   return (
     <>
