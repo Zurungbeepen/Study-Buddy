@@ -1,12 +1,16 @@
 //
 import Redis from "ioredis";
+import dotenv from "dotenv";
+dotenv.config();
 
-const client = new Redis(process.env.UPSTASH_REDIS_URL);
+export const redis = new Redis(process.env.UPSTASH_REDIS_URL);
 //   tls: {
 //     rejectUnauthorized: false,
 //   },
 // });
-await client.set("foo", "bar");
+
+// await redis.set("foo", "bar");
+// await client.set("foo", "bar");
 // REDIS_URL=""
 
 // note; TLS (Transport Layer Security) encrypts communication between your Node.js application and Redis server.
